@@ -1,0 +1,667 @@
+{
+  "$schema-note": "Props for the ONE shared Dawn chrome (https://dawnstudio.app/lib/dawn-chrome/v1/dawn-chrome.mjs). Edit here, then `node scripts/dawn-chrome.mjs sync`; CI runs `check`. Each page picks its section nav (fragments); a new page must be listed here or CI fails it as unlisted (scripts/dawn-chrome-pages.test.mjs).",
+  "brand": {
+    "name": "Strange Docs",
+    "logo": "/logo.svg?v=3",
+    "href": "/",
+    "html": "<span>STRANGE <span class=\"amber\">DOCS</span></span>"
+  },
+  "accent": "#a78bfa",
+  "line": "var(--line)",
+  "maxWidth": "1036px",
+  "inset": "22px",
+  "header": {},
+  "footer": {
+    "tagline": "<strong>Strange Docs</strong> · Evidence-first archive · documents, not rumors · every file cites its primary source",
+    "links": [
+      {
+        "href": "/topics/",
+        "label": "Topics"
+      },
+      {
+        "href": "/search/",
+        "label": "Search"
+      },
+      {
+        "href": "/about/",
+        "label": "About"
+      },
+      {
+        "href": "/feed.xml",
+        "label": "RSS"
+      }
+    ]
+  },
+  "fragments": {
+    "nav_index": "<nav class=\"main\" aria-label=\"Sections\"><a href=\"/\" class=\"on\" aria-current=\"page\">INDEX</a><a href=\"/topics/\">TOPICS</a><a href=\"/search/\">SEARCH</a><a href=\"/about/\">ABOUT</a></nav>",
+    "nav_topics": "<nav class=\"main\" aria-label=\"Sections\"><a href=\"/\">INDEX</a><a href=\"/topics/\" class=\"on\" aria-current=\"page\">TOPICS</a><a href=\"/search/\">SEARCH</a><a href=\"/about/\">ABOUT</a></nav>",
+    "nav_search": "<nav class=\"main\" aria-label=\"Sections\"><a href=\"/\">INDEX</a><a href=\"/topics/\">TOPICS</a><a href=\"/search/\" class=\"on\" aria-current=\"page\">SEARCH</a><a href=\"/about/\">ABOUT</a></nav>",
+    "nav_about": "<nav class=\"main\" aria-label=\"Sections\"><a href=\"/\">INDEX</a><a href=\"/topics/\">TOPICS</a><a href=\"/search/\">SEARCH</a><a href=\"/about/\" class=\"on\" aria-current=\"page\">ABOUT</a></nav>"
+  },
+  "pages": [
+    {
+      "path": "404.html",
+      "override": {
+        "header": {
+          "actions": "@nav_index"
+        }
+      }
+    },
+    {
+      "path": "about/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_about"
+        }
+      }
+    },
+    {
+      "path": "doc/28-pages/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/911-commission-report/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/adrenochrome-origins/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/benghazi-report/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/bilderberg/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/bohemian-grove/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/church-committee/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/cia-interrogation-report/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-benghazi-standdown/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-demolition/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-epstein-client-list/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-finders-cia/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-franklin-ring/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-grassy-knoll/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-insider-trading/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-mockingbird-name/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-morgan-fed/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-rothschild-banks/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-satanic-cult/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/claim-snowden-cia-plant/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/clinton-emails/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/clinton-foundation/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/cointelpro/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/eisenhower-farewell/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/epstein-flight-logs/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/epstein-indictment/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/epstein-memo-2025/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/epstein-npa/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/epstein-tranches/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/epstein-vault-doj/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/family-jewels/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/fbi-vault-911/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/finders-file/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/franklin-case/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/iran-contra/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/jfk-2023-release/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/jfk-2025-release/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/jp-morgan-history/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/lanning-report/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/maxwell-trial/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/mcmartin-trial/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/mkultra-docs/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/mlk-files-2025/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/mockingbird-record/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/nist-wtc-reports/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/operation-gladio/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/operation-paperclip/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/pentagon-papers/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/philadelphia-experiment/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/rfk-files-2025/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/rothschild-history/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/senate-wmd-report/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/snowden-archives/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/tonkin-nsa/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/torture-memos/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/tuskegee-records/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/watch-kennedy-library-archives-kennedy-family-collection-now-digit/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/watch-rfk-files-uap-records-and-more/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/watch-task-force-on-the-declassification-of-federal-secrets/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "doc/watergate-tapes/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_index"
+        }
+      }
+    },
+    {
+      "path": "search/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_search"
+        }
+      }
+    },
+    {
+      "path": "topics/bankers/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/bush-era/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/clinton/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/epstein/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/grove/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/intel-abuses/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/jfk/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/rfk-mlk/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/satanic-panic/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/sept11/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/surveillance/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/vietnam-war/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    },
+    {
+      "path": "topics/watergate/index.html",
+      "override": {
+        "header": {
+          "actions": "@nav_topics"
+        }
+      }
+    }
+  ]
+}
