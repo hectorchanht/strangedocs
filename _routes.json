@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/",
+    "/404",
+    "/LICENSE",
+    "/NOTICE",
+    "/about/*",
+    "/apple-touch-icon.png",
+    "/dawn-chrome.json",
+    "/doc/*",
+    "/favicon.svg",
+    "/feed.xml",
+    "/icon-192.png",
+    "/icon-512.png",
+    "/icon-maskable-192.png",
+    "/icon-maskable-512.png",
+    "/llms.txt",
+    "/logo.svg",
+    "/og.png",
+    "/robots.txt",
+    "/search/*",
+    "/site.webmanifest",
+    "/sitemap.xml",
+    "/topics/*"
+  ]
+}
