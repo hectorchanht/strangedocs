@@ -19,10 +19,15 @@ jobs:
       - name: Secret-name rule catches secrets, not "secretary"
         if: always()
         run: python3 .github/dawn-gate/test_name_rule.py
+      - name: Tree rules catch banned folders and internal markdown
+        if: always()
+        run: python3 .github/dawn-gate/test_tree_rules.py
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - name: Dawn Chrome pages listed (seam)
         run: node scripts/dawn-chrome-pages.test.mjs
+      - name: Site tests (publish allowlist, search, site data, chrome runner)
+        run: node --test scripts/dawn-publish-middleware.test.mjs scripts/search.test.mjs scripts/site-integrity.test.mjs scripts/dawn-chrome-runner.test.mjs
       - name: Dawn Chrome check (shared header/footer, fetched from dawnstudio.app)
         run: node scripts/dawn-chrome.mjs check
