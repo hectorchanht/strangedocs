@@ -25,7 +25,7 @@ fs.writeFileSync(path.join(dir, 'functions/_middleware.mjs'), runnable);
 const { isPublic, onRequest } = await import(pathToFileURL(path.join(dir, 'functions/_middleware.mjs')));
 
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
-const REPO_ONLY = /^(\.|functions\/|scripts\/|README|_routes\.json$|dawn-publish\.json$)/;
+const REPO_ONLY = /^(\.|functions\/|scripts\/|README|package\.json$|_routes\.json$|dawn-publish\.json$)/;
 
 async function ask(pathname, method = 'GET') {
   const asked = [];
