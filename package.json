@@ -1,0 +1,7 @@
+{
+  "name": "strangedocs",
+  "private": true,
+  "scripts": {
+    "test": "python3 .github/dawn-gate/test_name_rule.py && python3 .github/dawn-gate/test_tree_rules.py && node --test 'scripts/*.test.mjs'"
+  }
+}
