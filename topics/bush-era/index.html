@@ -3,6 +3,9 @@
 <title>Bush-Era Files · Strange Docs</title>
 <meta name="description" content="Evidence-first archive of declassified documents, court records and FOIA releases.">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<meta name="theme-color" content="#08080f">
+<script>try{var t=localStorage.getItem("dawn-theme");if(["dark","light"].indexOf(t)<0){t="dark";}var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=({"dark":"dark","light":"light"}[t]||"light");var m=document.querySelector('meta[name="theme-color"]');if(m){var col=({"dark":"#08080f","light":"#f5f0e6"}[t]||{"dark":"#08080f","light":"#f5f0e6"}["dark"]);if(col)m.setAttribute("content",col);}var fav=({}[t]);if(fav){var l=document.querySelector('link[rel="icon"]');if(l)l.href=fav;}}catch(e){}</script>
+<script type="module" src="/theme/theme.js"></script>
 <style>:root{
   --bg:#08080f;
   --panel:#101019;
@@ -12,28 +15,48 @@
   --faint:#837d9f;
   --violet:#a78bfa;
   --violet-deep:#7c3aed;
+  --violet-hover:#c4b5fd;
   --cyan:#22d3ee;
   --green:#4ade80;
   --red:#fb7185;
   --yellow:#facc15;
   --line:rgba(167,139,250,.14);
+  --glow:rgba(139,92,246,.13);
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
 }
+[data-theme="light"]{
+  --bg:#f5f0e6;
+  --panel:#fbf8f1;
+  --panel2:#ece5d6;
+  --ink:#17132b;
+  --dim:#4f4968;
+  --faint:#635d7a;
+  --violet:#6d28d9;
+  --violet-deep:#5b21b6;
+  --violet-hover:#4c1d95;
+  --cyan:#0e6478;
+  --green:#166534;
+  --red:#a3123a;
+  --yellow:#784208;
+  --line:rgba(76,29,149,.2);
+  --glow:rgba(139,92,246,.04);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color-scheme:dark}
+[data-theme="light"]{color-scheme:light}
 ::selection{background:rgba(139,92,246,.4);color:var(--ink)}
 :focus-visible{outline:2px solid var(--violet);outline-offset:3px}
 body{
   background:var(--bg);
-  background-image:radial-gradient(ellipse 90% 55% at 50% -12%, rgba(139,92,246,.13), transparent);
+  background-image:radial-gradient(ellipse 90% 55% at 50% -12%, var(--glow), transparent);
   color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:17px;
   -webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:clip;
 }
 a{color:var(--violet);text-decoration:none}
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
-a:hover{color:#c4b5fd}
+a:hover{color:var(--violet-hover)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
 /* header */
@@ -42,6 +65,14 @@ nav.main{display:flex;gap:26px;font-size:13px;font-weight:700;letter-spacing:.1e
 nav.main a{color:var(--dim);padding:6px 2px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
 nav.main a:hover{color:var(--ink)}
 nav.main a.on{color:var(--violet);border-bottom-color:var(--violet)}
+
+/* theme switch: shows the theme a tap opens; the space is kept before the script runs */
+.theme-switch{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:1px solid var(--line);border-radius:14px;color:var(--dim);cursor:pointer;transition:color .15s,border-color .15s}
+.theme-switch:hover{color:var(--violet);border-color:var(--violet)}
+.theme-switch svg{width:20px;height:20px}
+.theme-switch .moon,[data-theme="light"] .theme-switch .sun{display:none}
+[data-theme="light"] .theme-switch .moon{display:block}
+html:not([data-theme]) .theme-switch{visibility:hidden}
 
 /* hero */
 .hero{padding:66px 0 46px}
@@ -58,7 +89,7 @@ h1 .soft{color:var(--dim);font-weight:700}
 /* sections + cards */
 h2.sec{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.26em;color:var(--faint);margin:54px 0 20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
-.card{display:block;box-sizing:border-box;background:linear-gradient(180deg,var(--panel) 0%,rgba(16,16,25,0) 130%);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card{display:block;box-sizing:border-box;background:linear-gradient(180deg,var(--panel) 0%,transparent 130%);border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
 .card:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.5);box-shadow:0 16px 44px -14px rgba(139,92,246,.4)}
 .card .code{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--violet)}
 .card h3{font-size:21px;margin:12px 0 8px;font-weight:750;letter-spacing:-.015em;color:var(--ink)}
@@ -111,6 +142,9 @@ h2.sec.flush{margin-top:0}
 .dim{color:var(--dim)}
 .card p,.card h3,.fileitem p,.fileitem h3,.sources li,.lede{overflow-wrap:break-word;word-break:break-word}
 @media(max-width:640px){
+  .dawn-header__actions{display:contents!important}
+  .dawn-header nav.main{order:3;width:100%}
+  .dawn-header nav.main a{letter-spacing:.06em}
   .stats{flex-direction:column}
   .stats div{width:100%}
   nav.main{gap:16px;flex-wrap:wrap}
@@ -148,10 +182,10 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 </head><body>
 
 <!--dawn-chrome:header-->
-<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:#a78bfa;--dawn-max:1036px;--dawn-pad:22px;--dawn-line:var(--line)">
+<header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:var(--violet);--dawn-max:1036px;--dawn-pad:22px;--dawn-line:var(--line)">
   <div class="dawn-header__inner">
     <a class="dawn-header__brand" href="/" aria-label="Strange Docs home"><img src="/logo.svg?v=3" alt="" width="40" height="40"><span>STRANGE <span class="amber">DOCS</span></span></a>
-    <div class="dawn-header__actions"><nav class="main" aria-label="Sections"><a href="/">INDEX</a><a href="/topics/" class="on" aria-current="page">TOPICS</a><a href="/search/">SEARCH</a><a href="/about/">ABOUT</a></nav></div>
+    <div class="dawn-header__actions"><nav class="main" aria-label="Sections"><a href="/">INDEX</a><a href="/topics/" class="on" aria-current="page">TOPICS</a><a href="/search/">SEARCH</a><a href="/about/">ABOUT</a></nav><button type="button" class="theme-switch" aria-label="Light theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button></div>
   </div>
 </header>
 <!--/dawn-chrome:header-->
@@ -168,7 +202,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 <h2 class="sec">CLAIMS VS. EVIDENCE</h2><p class="dim">No claims filed yet.</p></main>
 
 <!--dawn-chrome:footer-->
-<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:#a78bfa;--dawn-max:1036px;--dawn-pad:22px;--dawn-line:var(--line)">
+<footer class="dawn-footer" data-dawn-chrome="footer" style="--dawn-accent:var(--violet);--dawn-max:1036px;--dawn-pad:22px;--dawn-line:var(--line)">
   <div class="dawn-footer__inner">
     <p class="dawn-footer__product"><strong>Strange Docs</strong> · Evidence-first archive · documents, not rumors · every file cites its primary source</p>
     <nav class="dawn-footer__links" aria-label="Strange Docs"><a href="/topics/">Topics</a><a href="/search/">Search</a><a href="/about/">About</a><a href="/feed.xml">RSS</a></nav>

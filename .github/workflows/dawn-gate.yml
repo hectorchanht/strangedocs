@@ -27,7 +27,7 @@ jobs:
           node-version: 20
       - name: Dawn Chrome pages listed (seam)
         run: node scripts/dawn-chrome-pages.test.mjs
-      - name: Site tests (publish allowlist, search, site data, chrome runner, docs truth)
-        run: node --test scripts/dawn-publish-middleware.test.mjs scripts/search.test.mjs scripts/site-integrity.test.mjs scripts/dawn-chrome-runner.test.mjs scripts/docs-truth.test.mjs
+      - name: Site tests (publish allowlist, search, site data, chrome runner, docs truth, themes)
+        run: node --test scripts/dawn-publish-middleware.test.mjs scripts/search.test.mjs scripts/site-integrity.test.mjs scripts/dawn-chrome-runner.test.mjs scripts/docs-truth.test.mjs scripts/theme.test.mjs
       - name: Dawn Chrome check (shared header/footer, fetched from dawnstudio.app)
         run: node scripts/dawn-chrome.mjs check

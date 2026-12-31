@@ -25,6 +25,7 @@
     "/search/*",
     "/site.webmanifest",
     "/sitemap.xml",
+    "/theme/*",
     "/topics/*"
   ]
 }
