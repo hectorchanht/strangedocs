@@ -82,3 +82,30 @@ test('first open is dark, a saved choice wins, blocked storage stays readable', 
 test('the vendored library is the published 0.2.0, byte for byte', () => {
   assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root, 'theme/dawn-theme.js'))).digest('hex'), '642961ac92fd6431155483986ea171e4dad9301889583b1884821da672e7026a');
 });
+
+test('the header switch flips the theme, saves it for the next page, and works with storage blocked', async () => {
+  const visit = async (name, storage) => {
+    const html = { attrs: { 'data-theme': 'dark' }, style: {}, getAttribute(k) { return this.attrs[k] ?? null; }, setAttribute(k, v) { this.attrs[k] = v; } };
+    const meta = { setAttribute(_, v) { this.content = v; } };
+    const button = { setAttribute(k, v) { this[k] = v; }, addEventListener(type, fn) { this[type] = fn; } };
+    const page = { '.theme-switch': button, 'meta[name="theme-color"]': meta };
+    globalThis.window = { localStorage: storage };
+    globalThis.document = { documentElement: html, querySelector: (q) => page[q] ?? null };
+    await import(`../theme/theme.js?${name}`); // the shipped module; the query gives each visit a fresh run
+    const seen = () => [html.attrs['data-theme'], button['aria-pressed'], meta.content];
+    const states = [seen().slice(0, 2)];
+    for (let i = 0; i < 2; i++) { button.click(); states.push(seen()); }
+    return states;
+  };
+  const expected = [['dark', 'false'], ['light', 'true', '#f5f0e6'], ['dark', 'false', '#08080f']];
+  const saved = [];
+  try {
+    assert.deepEqual(await visit('saves', { setItem: (k, v) => saved.push([k, v]) }), expected);
+    assert.deepEqual(await visit('blocked', { setItem() { throw new Error('blocked'); } }), expected);
+  } finally {
+    delete globalThis.window;
+    delete globalThis.document;
+  }
+  assert.deepEqual(saved.map(([, v]) => v), ['light', 'dark']);
+  for (const [key] of saved) assert.ok(themeInitScript(options).includes(`getItem(${JSON.stringify(key)})`), 'the head script reads another key');
+});
